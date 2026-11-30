@@ -5,6 +5,7 @@ class Solution:
         while zero <= two:
             if nums[one] == 0:
                 nums[one], nums[zero] = nums[zero], nums[one]
+                one += 1
                 zero += 1
             elif nums[one] == 1:
                 one += 1
