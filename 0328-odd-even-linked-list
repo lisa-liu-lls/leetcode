@@ -1,0 +1,24 @@
+# Definition for singly-linked list.
+# class ListNode:
+#     def __init__(self, val=0, next=None):
+#         self.val = val
+#         self.next = next
+class Solution:
+    def oddEvenList(self, head: ListNode | None) -> ListNode | None:
+        odd = ListNode()
+        even = ListNode()
+        o = odd
+        e = even
+        identifier = 1
+        while head:
+            if identifier%2 == 0:
+                e.next = head
+                e = e.next
+            else:
+                o.next = head
+                o = o.next
+            head = head.next
+            identifier += 1
+        e.next = None
+        o.next = even.next
+        return odd.next
